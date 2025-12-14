@@ -58,15 +58,15 @@ const UserInput = () => {
     try {
       const response = await fetch("/api/generate-questions", {
         method: "POST",
-        body: JSON.stringify({ text: values.input, count: values.count }),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ topic: values.input, count: values.count }),
       });
-      const { questions } = await response.json();
+      const questions = await response.json();
       console.log("questions created", questions);
       setTopic(values.input);
       setCount(values.count);
       setQuestions(questions);
-      console.log("Saru", values);
-      form.reset({ input: "", count: values.count });
+      form.reset({ input: "", count: 5 });
     } catch (error) {
       console.log(error);
     } finally {
