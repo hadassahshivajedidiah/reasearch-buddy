@@ -1,3 +1,4 @@
+import QuestionAnswers from "@/components/reasearch/QuestionAnswers";
 import UserInput from "@/components/reasearch/UserInput";
 
 export default function Home() {
@@ -14,6 +15,7 @@ export default function Home() {
       </div>
 
       <UserInput />
+      <QuestionAnswers />
     </main>
   );
 }
